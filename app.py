@@ -85,7 +85,7 @@ if not app.debug: # Configurer le logging seulement si on n'est PAS en mode debu
 # Provide a default value ONLY for local development if absolutely necessary,
 # but it's better to always require the environment variable.
 database_uri = os.environ.get('DATABASE_URL')
-print(f"DEBUG: DATABASE_URL lue = {database_uri}")
+# Ne jamais afficher cette adresse : elle contient le mot de passe de la base.
 if not database_uri:
     # Option 1: Raise an error if the variable is not set (safer for production)
     raise ValueError("No DATABASE_URL set for Flask application")
